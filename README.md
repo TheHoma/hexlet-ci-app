@@ -29,6 +29,8 @@ mise run start
 CI training
 Тестовая строка для проверки CI
 
+Проверка фильтра путей
+
 ## Run tests
 
 ```sh

@@ -27,6 +27,7 @@ mise run start
 
 
 CI training
+Тестовая строка для проверки CI
 
 ## Run tests
 

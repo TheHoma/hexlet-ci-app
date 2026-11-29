@@ -28,6 +28,8 @@ mise run start
 
 CI training
 
+Проверка фильтра путей
+
 ## Run tests
 
 ```sh

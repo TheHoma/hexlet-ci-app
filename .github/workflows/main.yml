@@ -6,6 +6,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 env:
   CHECK_LABEL: training
 
@@ -48,6 +51,21 @@ jobs:
         env:
           LABEL: ${{ vars.CI_LABEL || 'training' }}
         run: printf '%s\n' "$LABEL"
+        
+        
+      - name: Check training secret
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        env:
+          TRAINING_SECRET: ${{ secrets.TRAINING_SECRET }}
+        run: |
+          test -n "$TRAINING_SECRET"
+          echo 'Training secret is available'
+
+
+      - name: Read repository information
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api "repos/$GITHUB_REPOSITORY" --jq .full_name
 
 
 

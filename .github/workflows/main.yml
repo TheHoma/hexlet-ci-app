@@ -12,9 +12,14 @@ permissions:
 env:
   CHECK_LABEL: training
 
+concurrency:                                                                         # <-- ДОБАВИЛИ: группа параллельных запусков
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }} # <-- ДОБАВИЛИ: имя группы по PR или ветке
+  cancel-in-progress: true      
+
 jobs:
   lint:
     runs-on: ubuntu-26.04
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: jdx/mise-action@v5.3.0
@@ -28,7 +33,7 @@ jobs:
   test:
     name: Test (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
-    cache-mode: none
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       max-parallel: 2

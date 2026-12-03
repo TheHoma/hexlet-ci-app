@@ -46,6 +46,17 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
 
+      
+      - name: Identify tested revision
+        env:
+          TESTED_SHA: ${{ github.sha }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          printf 'Checked revision = %s\n' "$TESTED_SHA"
+          printf 'PR head revision = %s\n' "$PR_HEAD_SHA"
+
+
+
       - name: Show workflow values
         run: |
           printf '%s\n' "$CHECK_LABEL"
